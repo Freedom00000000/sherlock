@@ -27,7 +27,7 @@ class MainActivity : AppCompatActivity() {
         setupRecyclerView()
         binding.btnBusiness.text = "Offentlige kilder"
         binding.btnBusiness.setOnClickListener {
-            val sources = PublicSources.REGISTRIES + PublicSources.DATING_SELF_CHECK
+            val sources = PublicSources.REGISTRIES + PublicSources.DATING_SELF_CHECK + PublicSources.SOCIAL_SELF_CHECK
             AlertDialog.Builder(this).setTitle("Offentlige kilder og egne konti")
                 .setItems(sources.map { it.first }.toTypedArray()) { _, index ->
                     val url = sources[index].second

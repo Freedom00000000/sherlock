@@ -32,6 +32,17 @@ class PublicSourcesTest {
             assertNull(uri.query)
         }
     }
+    @Test fun socialSelfCheckLinksAreHttps() {
+        assertEquals(36, PublicSources.SOCIAL_SELF_CHECK.size)
+        assertEquals(36, PublicSources.SOCIAL_SELF_CHECK.map { it.second }.distinct().size)
+        PublicSources.SOCIAL_SELF_CHECK.forEach {
+            val uri = URI(it.second)
+            assertEquals("https", uri.scheme)
+            assertNotNull(uri.host)
+            assertNull(uri.userInfo)
+            assertNull(uri.query)
+        }
+    }
     @Test fun guidanceDistinguishesMatchFromIdentity() {
         assertTrue(PublicSources.GUIDANCE.contains("ikke bevis for identitet"))
     }
