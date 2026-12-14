@@ -26,6 +26,17 @@
         android:padding="16dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="SHERLOCK 2.0 · Offentlige kilder" android:textSize="20sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Egne digitale fodspor. Brugernavnsmatch er ikke identitetsbevis." />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnBusiness"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Officielt CVR-opslag" android:textAllCaps="false" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnVerify"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Kontrollér kilder" android:textAllCaps="false" />
         <!-- Username input -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilUsername"
@@ -40,6 +51,7 @@
                 android:layout_height="wrap_content"
                 android:imeOptions="actionSearch"
                 android:inputType="textNoSuggestions"
+                android:saveEnabled="false"
                 android:singleLine="true" />
 
         </com.google.android.material.textfield.TextInputLayout>
@@ -47,6 +59,7 @@
         <!-- Mode selector -->
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupMode"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

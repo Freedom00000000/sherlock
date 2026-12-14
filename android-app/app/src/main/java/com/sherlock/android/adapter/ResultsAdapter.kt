@@ -70,12 +70,15 @@ class ResultsAdapter : RecyclerView.Adapter<ResultsAdapter.ResultViewHolder>() {
                     card.setCardBackgroundColor(itemView.context.getColor(R.color.found_background))
                     card.setOnClickListener {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(result.url))
-                        itemView.context.startActivity(intent)
+                        try { itemView.context.startActivity(intent) }
+                        catch (_: android.content.ActivityNotFoundException) {
+                            android.widget.Toast.makeText(itemView.context, "Ingen browser tilgængelig", android.widget.Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }
                 ResultStatus.NOT_FOUND -> {
                     chipStatus.text = "NOT FOUND"
-                    chipStatus.setChipBackgroundColorResource(com.google.android.material.R.color.material_on_surface_disabled)
+                    chipStatus.chipBackgroundColor = android.content.res.ColorStateList.valueOf(android.graphics.Color.LTGRAY)
                     card.setCardBackgroundColor(itemView.context.getColor(android.R.color.white))
                     card.setOnClickListener(null)
                 }

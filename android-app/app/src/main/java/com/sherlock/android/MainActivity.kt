@@ -25,6 +25,22 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupRecyclerView()
+        binding.btnBusiness.text = "Offentlige kilder"
+        binding.btnBusiness.setOnClickListener {
+            val sources = PublicSources.REGISTRIES + PublicSources.DATING_SELF_CHECK + PublicSources.SOCIAL_SELF_CHECK
+            AlertDialog.Builder(this).setTitle("Offentlige kilder og egne konti")
+                .setItems(sources.map { it.first }.toTypedArray()) { _, index ->
+                    val url = sources[index].second
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                    catch (_: android.content.ActivityNotFoundException) {
+                        AlertDialog.Builder(this).setMessage(url).setPositiveButton("OK", null).show()
+                    }
+                }.setNegativeButton("Luk", null).show()
+        }
+        binding.btnVerify.setOnClickListener {
+            AlertDialog.Builder(this).setTitle("Kildeverifikation")
+                .setMessage(PublicSources.GUIDANCE).setPositiveButton("OK", null).show()
+        }
         setupButtons()
         setupSwitches()
         observeViewModel()
@@ -43,7 +59,18 @@ class MainActivity : AppCompatActivity() {
                 startSearch(); true
             } else false
         }
-        binding.btnSpiderFoot.setOnClickListener { runSpiderFoot() }
+        binding.btnSpiderFoot.text = "SpiderFoot · egne systemer"
+        binding.btnSpiderFoot.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("SpiderFoot")
+                .setMessage("Brug kun SpiderFoot på egne eller autoriserede systemer. Åbn projektets dokumentation for manuel sikkerhedskontrol.")
+                .setPositiveButton("Dokumentation") { _, _ ->
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/smicallef/spiderfoot"))) }
+                    catch (_: android.content.ActivityNotFoundException) {
+                        AlertDialog.Builder(this).setMessage("https://github.com/smicallef/spiderfoot").setPositiveButton("OK", null).show()
+                    }
+                }.setNegativeButton("Luk", null).show()
+        }
     }
 
     private fun setupSwitches() {
@@ -53,6 +80,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startSearch() {
+        if (viewModel.isRunning.value == true) return
         val username = binding.etUsername.text.toString().trim()
         if (username.isEmpty()) {
             binding.tilUsername.error = getString(R.string.error_empty_username)
@@ -62,11 +90,13 @@ class MainActivity : AppCompatActivity() {
         hideKeyboard()
         adapter.clear()
         binding.tvFoundCount.text = getString(R.string.found_count, 0)
-        val cheaterMode = binding.chipModeCheater.isChecked
-        viewModel.search(username, cheaterMode)
+        viewModel.search(username, false)
     }
 
     private fun observeViewModel() {
+        viewModel.searchError.observe(this) { message ->
+            android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
+        }
         viewModel.result.observe(this) { result ->
             adapter.addResult(result)
         }

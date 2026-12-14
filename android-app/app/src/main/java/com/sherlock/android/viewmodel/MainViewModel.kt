@@ -55,6 +55,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val osintRunning: LiveData<Boolean> = _osintRunning
 
     private var searchJob: Job? = null
+    val searchError = MutableLiveData<String>()
 
     fun search(username: String, cheaterMode: Boolean = false) {
         if (_isRunning.value == true) return
@@ -90,6 +91,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                     _progress.value = Pair(done, total)
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                searchError.value = "Søgningen kunne ikke afsluttes. Prøv igen."
             } finally {
                 _isRunning.value = false
             }
@@ -98,7 +103,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun stop() {
         searchJob?.cancel()
-        _isRunning.value = false
     }
 
     fun runSpiderFoot(username: String) {
