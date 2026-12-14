@@ -25,6 +25,16 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupRecyclerView()
+        binding.btnBusiness.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(PublicSources.CVR))
+            try { startActivity(intent) } catch (_: android.content.ActivityNotFoundException) {
+                AlertDialog.Builder(this).setMessage(PublicSources.CVR).setPositiveButton("OK", null).show()
+            }
+        }
+        binding.btnVerify.setOnClickListener {
+            AlertDialog.Builder(this).setTitle("Kildeverifikation")
+                .setMessage(PublicSources.GUIDANCE).setPositiveButton("OK", null).show()
+        }
         setupButtons()
         setupSwitches()
         observeViewModel()
@@ -43,7 +53,7 @@ class MainActivity : AppCompatActivity() {
                 startSearch(); true
             } else false
         }
-        binding.btnSpiderFoot.setOnClickListener { runSpiderFoot() }
+        binding.btnSpiderFoot.visibility = android.view.View.GONE
     }
 
     private fun setupSwitches() {
@@ -62,8 +72,7 @@ class MainActivity : AppCompatActivity() {
         hideKeyboard()
         adapter.clear()
         binding.tvFoundCount.text = getString(R.string.found_count, 0)
-        val cheaterMode = binding.chipModeCheater.isChecked
-        viewModel.search(username, cheaterMode)
+        viewModel.search(username, false)
     }
 
     private fun observeViewModel() {
