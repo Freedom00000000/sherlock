@@ -12,5 +12,18 @@ object PublicSources {
         "Globalt · GLEIF" to "https://search.gleif.org/",
         "USA · SEC EDGAR" to "https://www.sec.gov/edgar/search/"
     )
+    // Manual account/privacy review only. No profile enumeration or automated requests.
+    val DATING_SELF_CHECK = listOf(
+        "Egen konto · Tinder" to "https://tinder.com/",
+        "Egen konto · Badoo" to "https://badoo.com/",
+        "Egen konto · Bumble" to "https://bumble.com/",
+        "Egen konto · Happn" to "https://www.happn.com/",
+        "Egen konto · Dating.dk" to "https://www.dating.dk/",
+        "Egen konto · Single.dk" to "https://www.single.dk/",
+        "Egen konto · Hinge" to "https://hinge.co/",
+        "Egen konto · Match" to "https://www.match.com/",
+        "Egen konto · OkCupid" to "https://www.okcupid.com/",
+        "Egen konto · Facebook Dating" to "https://www.facebook.com/"
+    )
     const val GUIDANCE = "Kontrollér den officielle kilde, registreringsnummer og dato. Sammenlign uafhængige kilder. Et brugernavnsmatch er ikke bevis for identitet. Gem ikke unødvendige personoplysninger."
 }

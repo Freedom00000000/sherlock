@@ -22,6 +22,16 @@ class PublicSourcesTest {
             assertNull(uri.userInfo)
         }
     }
+    @Test fun datingSelfCheckLinksAreHttps() {
+        assertEquals(10, PublicSources.DATING_SELF_CHECK.size)
+        PublicSources.DATING_SELF_CHECK.forEach {
+            val uri = URI(it.second)
+            assertEquals("https", uri.scheme)
+            assertNotNull(uri.host)
+            assertNull(uri.userInfo)
+            assertNull(uri.query)
+        }
+    }
     @Test fun guidanceDistinguishesMatchFromIdentity() {
         assertTrue(PublicSources.GUIDANCE.contains("ikke bevis for identitet"))
     }
