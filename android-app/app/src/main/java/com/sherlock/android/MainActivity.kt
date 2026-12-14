@@ -80,6 +80,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startSearch() {
+        if (viewModel.isRunning.value == true) return
         val username = binding.etUsername.text.toString().trim()
         if (username.isEmpty()) {
             binding.tilUsername.error = getString(R.string.error_empty_username)
@@ -93,6 +94,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun observeViewModel() {
+        viewModel.searchError.observe(this) { message ->
+            android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
+        }
         viewModel.result.observe(this) { result ->
             adapter.addResult(result)
         }
