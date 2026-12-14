@@ -25,11 +25,17 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupRecyclerView()
+        binding.btnBusiness.text = "Offentlige kilder"
         binding.btnBusiness.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(PublicSources.CVR))
-            try { startActivity(intent) } catch (_: android.content.ActivityNotFoundException) {
-                AlertDialog.Builder(this).setMessage(PublicSources.CVR).setPositiveButton("OK", null).show()
-            }
+            val sources = PublicSources.REGISTRIES
+            AlertDialog.Builder(this).setTitle("Vælg officiel kilde")
+                .setItems(sources.map { it.first }.toTypedArray()) { _, index ->
+                    val url = sources[index].second
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                    catch (_: android.content.ActivityNotFoundException) {
+                        AlertDialog.Builder(this).setMessage(url).setPositiveButton("OK", null).show()
+                    }
+                }.setNegativeButton("Luk", null).show()
         }
         binding.btnVerify.setOnClickListener {
             AlertDialog.Builder(this).setTitle("Kildeverifikation")
