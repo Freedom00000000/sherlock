@@ -59,7 +59,18 @@ class MainActivity : AppCompatActivity() {
                 startSearch(); true
             } else false
         }
-        binding.btnSpiderFoot.visibility = android.view.View.GONE
+        binding.btnSpiderFoot.text = "SpiderFoot · egne systemer"
+        binding.btnSpiderFoot.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("SpiderFoot")
+                .setMessage("Brug kun SpiderFoot på egne eller autoriserede systemer. Åbn projektets dokumentation for manuel sikkerhedskontrol.")
+                .setPositiveButton("Dokumentation") { _, _ ->
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/smicallef/spiderfoot"))) }
+                    catch (_: android.content.ActivityNotFoundException) {
+                        AlertDialog.Builder(this).setMessage("https://github.com/smicallef/spiderfoot").setPositiveButton("OK", null).show()
+                    }
+                }.setNegativeButton("Luk", null).show()
+        }
     }
 
     private fun setupSwitches() {
